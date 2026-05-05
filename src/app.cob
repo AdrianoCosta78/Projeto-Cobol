@@ -1,0 +1,35 @@
+IDENTIFICATION DIVISION.
+PROGRAM-ID. APP.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 OPCAO PIC 99 VALUE 0.
+01 SAIR  PIC X  VALUE "N".
+
+PROCEDURE DIVISION.
+MAIN.
+    PERFORM UNTIL SAIR = "S"
+        DISPLAY " "
+        DISPLAY "===== MENU ====="
+        DISPLAY "1 - SAUDACAO"
+        DISPLAY "2 - SAIR"
+        DISPLAY "ESCOLHA UMA OPCAO: "
+
+        MOVE 0 TO OPCAO
+        ACCEPT OPCAO
+
+        EVALUATE OPCAO
+            WHEN 1
+                PERFORM SAUDACAO
+            WHEN 2
+                MOVE "S" TO SAIR
+            WHEN OTHER
+                DISPLAY "OPCAO INVALIDA!"
+        END-EVALUATE
+    END-PERFORM
+
+    DISPLAY "Encerrando programa"
+    STOP RUN.
+
+SAUDACAO.
+    DISPLAY "Ola! Seja bem vindo".
